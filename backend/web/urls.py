@@ -1,5 +1,5 @@
 
-from django.urls import path
+from django.urls import path, re_path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from web.views.index import index
@@ -21,4 +21,6 @@ urlpatterns = [
 
     path('',index),
 
+
+   re_path(r'^(?!media/|static/|assets/).*$',index),
 ]
